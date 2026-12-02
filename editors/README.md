@@ -1,5 +1,7 @@
 # Editor support
 
+**English** | [简体中文](README.zh-CN.md)
+
 Syntax highlighting for `.pbk` sources. Both plugins layer PromptBook markers on top of Markdown, so headings, lists and code fences keep their normal colours.
 
 | Editor | Path |
@@ -39,3 +41,5 @@ cp -r editors/vim ~/.vim/pack/promptbook/start/promptbook
 - `\{{` escapes
 
 Not covered: jump-to-definition, diagnostics and completion. Those need a language server, not a grammar.
+
+Known limitation: inside fenced code blocks, `{{…}}` is still highlighted as a reference, because injection cannot tell fence from prose.

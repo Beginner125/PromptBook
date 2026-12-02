@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 docs/ 的改动是否同步到 docs-en/。
+"""检查中文文档的改动是否同步到对应的英文文档。
 
 中文文档是信息源，英文必须在同一个提交里跟上。CI 和本地提交前都可以跑：
 
@@ -16,6 +16,7 @@ MAPPING = {
     "docs/00_文档导航.md": "docs-en/00_index.md",
     "docs/01_语言规范.md": "docs-en/01_language-spec.md",
     "docs/02_编译器实现.md": "docs-en/02_compiler.md",
+    "editors/README.zh-CN.md": "editors/README.md",
 }
 
 
@@ -42,6 +43,18 @@ def _diff(names: list[str]) -> list[str] | None:
     return [line for line in result.stdout.splitlines() if line]
 
 
+def _untracked() -> list[str]:
+    result = subprocess.run(
+        ["git", "-c", "core.quotepath=false", "ls-files", "--others", "--exclude-standard"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        return []
+    return [line for line in result.stdout.splitlines() if line]
+
+
 def changed_paths(base: str) -> list[str] | None:
     """列出 base 到工作区之间改动的文件，基准不可用时返回 None。
 
@@ -51,7 +64,7 @@ def changed_paths(base: str) -> list[str] | None:
     if committed is None:
         return None
     pending = _diff(["HEAD"]) or []
-    return sorted(set(committed) | set(pending))
+    return sorted(set(committed) | set(pending) | set(_untracked()))
 
 
 def main(argv: list[str] | None = None) -> int:
