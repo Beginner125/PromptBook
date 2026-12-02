@@ -1,81 +1,86 @@
 # PromptBook
 
-## 这个项目是什么？
-这个项目源于我的发现的一个问题和一个idea：
-1. 现在大模型能够生成提示词，但只是勉强可用，需要调整。
-2. 个人写的提示词，很多时候复用不了，并且结构散乱。
-  
-于是我参照软件开发的模式，做了一个DSL，这样大家就能愉快的像写代码那样写提示词，然后vibe coding啦！^_^
+[简体中文](README.zh-CN.md) | **English**
 
-后续计划：完善这门DSL，配套好相关套件。像语法高亮、自动补全、LLM模型辅助生成之类的。
+## What is this?
 
-## 现状概述
-可以通过编译器，把提示词拆成可复用、可校验的源文件，编译出模型真正读到的干净文本。
+This project started from a problem and an idea:
 
-- **源** `.pbk`：能写注释、分块、引用别的块、限制字数；
-- **产物** `.md`：只有模型该看的内容，注释和标记全部消失。
+1. LLMs can write prompts now, but the output is barely usable — it always needs rework.
+2. Prompts written by hand are rarely reusable, and they end up structurally messy.
 
-## 基础用法
+So I borrowed the way we build software and made a DSL, so we can write prompts the way we write code — and vibe-code them. ^_^
+
+**Roadmap:** keep refining the DSL and build the tooling around it — syntax highlighting, completion, LLM-assisted authoring.
+
+## Status
+
+A compiler that turns prompts into reusable, checkable source files, and emits the clean text the model actually reads.
+
+- **Source** `.pbk` — comments, blocks, cross-references, size limits.
+- **Output** `.md` — only what the model should see. Comments and markers are gone.
+
+## Usage
 
 ```bash
-# 直接跑，不装
+# run without installing
 python3 -m promptbook build examples/prompts -o dist
 
-# 或装成命令
+# or install the command
 pip install -e .
 pbk build examples/prompts -o dist
 ```
 
-常用参数：
+Options:
 
-| 参数 | 作用 |
+| Flag | Meaning |
 | --- | --- |
-| `-o/--out` | 输出目录，默认 `dist` |
-| `--check` | 只编译不写盘，给 CI 用 |
-| `--warn` / `--off` | 超出字数上限只提示 / 不检查，默认 `--strict` 报错 |
+| `-o/--out` | output directory, default `dist` |
+| `--check` | compile only, write nothing — for CI |
+| `--warn` / `--off` | over the size limit: warn / don't check; default `--strict` fails the build |
 
-## 语法速览
+## Syntax at a glance
 
 ```pbk
-<!-- 注释在产物里不会出现 -->
+<!-- comments never reach the model -->
 
-::: 原则 [120]
-诚实；不确定时说不确定。
+::: principle [120]
+Be honest; say so when you are unsure.
 :::
 
-::: 技能
+::: skill
 name: {{$name}}
 
 {{$body}}
 :::
 
 ::: MAIN
-# 标题
+# Title
 
-{{原则}}
+{{principle}}
 
-{{技能 name="weather" body="调用 get_weather(city) 获取实况。"}}
+{{skill name="weather" body="Call get_weather(city) for current conditions."}}
 :::
 ```
 
-- `::: 名字 [上限]` 开块，单独一行 `:::` 收块，块不能嵌套；
-- **产物只来自 `MAIN` 块**，其它块都是定义；没有 `MAIN` 的文件不产出，正好当公共库；
-- `{{名字}}` 引用本文件的块，`{{文件#名字}}` 引用别的文件；
-- `{{$参数}}` 让块变成模板，调用时写 `名字 参数=值`；值可以是 `"字面量"`、块名，或再套一层 `{{调用}}`；
-- 正文里要原样写 `{{` 用 `\{{`，要顶格写 `:::` 就在前面加一格空格。
+- `::: name [limit]` opens a block, a lone `:::` closes it; blocks cannot nest.
+- **The output comes from the `MAIN` block only.** Every other block is a definition. A file without `MAIN` produces nothing — handy as a shared library.
+- `{{name}}` references a block in this file; `{{file#name}}` reaches into another file.
+- `{{$param}}` turns a block into a template; call it with `name param=value`. A value can be a `"literal"`, a block name, or another `{{call}}`.
+- To write `{{` literally, escape it as `\{{`. To write `:::` at the start of a line, indent it by one space.
 
-完整规则见 [语言规范](docs/01_语言规范.md)，实现细节见 [编译器实现](docs/02_编译器实现.md)。
+Full rules: [language spec](docs/01_语言规范.md) and [compiler notes](docs/02_编译器实现.md) (Chinese). An English translation lives in the `docs-en` branch.
 
-## 测试
+## Tests
 
 ```bash
 python3 -m unittest discover -s tests -t .
 ```
 
-## 环境
+## Requirements
 
-Python 3.10+，零第三方依赖。
+Python 3.10+, standard library only.
 
-## 协议
+## License
 
 [MIT](LICENSE)
