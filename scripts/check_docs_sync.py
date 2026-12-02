@@ -86,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{path} 没有英文对照，请在 MAPPING 里补一行", file=sys.stderr)
         problems += 1
     if problems:
-        print("docs/ 与 docs-en/ 必须在同一个提交里一起改。", file=sys.stderr)
+        print("中文文档与英文文档必须在同一个提交里一起改。", file=sys.stderr)
         return 1
     return 0
 
