@@ -69,7 +69,7 @@ name: {{$name}}
 - `{{$param}}` turns a block into a template; call it with `name param=value`. A value can be a `"literal"`, a block name, or another `{{call}}`.
 - To write `{{` literally, escape it as `\{{`. To write `:::` at the start of a line, indent it by one space.
 
-Full rules: [language spec](docs/01_语言规范.md) and [compiler notes](docs/02_编译器实现.md) (Chinese). An English translation lives in the `docs-en` branch.
+Full rules: [language spec](docs-en/01_language-spec.md) and [compiler internals](docs-en/02_compiler.md). Chinese originals: [docs/](docs/00_文档导航.md).
 
 ## Tests
 

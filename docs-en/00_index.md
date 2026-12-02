@@ -1,10 +1,13 @@
 # Documentation
 
-English translation of `docs/`. The Chinese files in `docs/` are the source of truth; this directory is kept in sync by translating diffs merged into this branch.
-
-| Topic | Doc |
+| Topic | Entry |
 | --- | --- |
-| Language rules for `.pbk` authors | [01_language-spec.md](01_language-spec.md) |
-| Compiler structure and invariants | [02_compiler.md](02_compiler.md) |
+| Language spec | [01_language-spec.md](01_language-spec.md) |
+| Compiler internals | [02_compiler.md](02_compiler.md) |
+| Chinese docs | [../docs/00_文档导航.md](../docs/00_文档导航.md) (updated in the same commit) |
+| Process docs (requirements and past designs) | [../documents/README.md](../documents/README.md) |
+| User docs | none yet |
 
-Chinese originals: [../docs/](../docs/).
+## The project
+
+PromptBook turns prompts into reusable, checkable source files and compiles the clean text the model actually reads. Sources are `.pbk`, outputs are `.md`, and the output comes from the `MAIN` block only.
