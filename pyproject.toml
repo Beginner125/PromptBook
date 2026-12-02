@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptbook"
+version = "0.1.0"
+description = "把 .pbk 提示词源文件编译成干净的 .md"
+requires-python = ">=3.10"
+
+[project.scripts]
+pbk = "promptbook.cli:main"
+
+[tool.setuptools]
+packages = ["promptbook"]
+
+[tool.ruff]
+line-length = 120

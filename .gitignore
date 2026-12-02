@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+dist/
+.ruff_cache/
+*.egg-info/
+
+# 本机工作约定，不发布
+AGENTS.md
+DESIGN.md

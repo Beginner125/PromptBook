@@ -1,0 +1,8 @@
+::: 技能
+---
+name: {{$name}}
+description: {{$description}}
+---
+
+{{$body}}
+:::

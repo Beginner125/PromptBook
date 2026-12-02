@@ -1,0 +1,10 @@
+<!-- 多个技能共用的骨架，本文件不含 MAIN，所以不产出 -->
+
+::: 技能
+---
+name: {{$name}}
+description: {{$description}}
+---
+
+{{$body}}
+:::
