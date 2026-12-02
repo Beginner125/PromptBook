@@ -1,0 +1,162 @@
+{
+  "name": "PromptBook",
+  "scopeName": "source.pbk",
+  "fileTypes": [
+    "pbk"
+  ],
+  "patterns": [
+    {
+      "include": "text.html.markdown"
+    }
+  ],
+  "injections": {
+    "L:source.pbk": {
+      "patterns": [
+        {
+          "include": "#escape"
+        },
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#heading"
+        },
+        {
+          "include": "#block-marker"
+        },
+        {
+          "include": "#reference-parameter"
+        },
+        {
+          "include": "#reference"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "escape": {
+      "name": "constant.character.escape.pbk",
+      "match": "\\\\\\{\\{"
+    },
+    "comment": {
+      "name": "comment.block.pbk",
+      "begin": "<!--",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.begin.pbk"
+        }
+      },
+      "end": "-->",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.comment.end.pbk"
+        }
+      }
+    },
+    "block-marker": {
+      "patterns": [
+        {
+          "name": "meta.block.end.pbk",
+          "match": "^(:{3})\\s*$",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.block.end.pbk"
+            }
+          }
+        },
+        {
+          "name": "meta.block.begin.pbk",
+          "match": "^(:{3})(?:\\s+([^\\s\\[\\]#$]+))?(?:\\s*(\\[(\\d+)\\]))?",
+          "captures": {
+            "1": {
+              "name": "punctuation.definition.block.begin.pbk"
+            },
+            "2": {
+              "name": "entity.name.type.block.pbk"
+            },
+            "3": {
+              "name": "constant.numeric.limit.pbk"
+            },
+            "4": {
+              "name": "constant.numeric.limit.pbk"
+            }
+          }
+        }
+      ]
+    },
+    "reference-parameter": {
+      "name": "meta.reference.parameter.pbk",
+      "match": "(\\{\\{)\\s*(\\$[^\\s}]*)\\s*(\\}\\})",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.reference.begin.pbk"
+        },
+        "2": {
+          "name": "variable.parameter.pbk"
+        },
+        "3": {
+          "name": "punctuation.definition.reference.end.pbk"
+        }
+      }
+    },
+    "reference": {
+      "name": "meta.reference.pbk",
+      "begin": "(\\{\\{)([^\\s}]*)?",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.reference.begin.pbk"
+        },
+        "2": {
+          "name": "entity.name.type.block.pbk"
+        }
+      },
+      "end": "(\\}\\})",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.reference.end.pbk"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#reference-parameter"
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "name": "string.quoted.double.pbk",
+          "match": "\"[^\"]*\""
+        },
+        {
+          "name": "variable.parameter.argument.pbk",
+          "match": "[^\\s=]+(?==)"
+        }
+      ]
+    },
+    "heading": {
+      "name": "markup.heading.markdown",
+      "begin": "^(#{1,6})(?=\\s)",
+      "beginCaptures": {
+        "1": {
+          "name": "punctuation.definition.heading.markdown"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#reference-parameter"
+        },
+        {
+          "include": "#reference"
+        },
+        {
+          "name": "markup.bold.markdown",
+          "match": "\\*\\*[^*]+\\*\\*"
+        }
+      ]
+    }
+  }
+}

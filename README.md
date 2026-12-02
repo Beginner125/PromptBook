@@ -71,6 +71,15 @@ name: {{$name}}
 
 Full rules: [language spec](docs-en/01_language-spec.md) and [compiler internals](docs-en/02_compiler.md). Chinese originals: [docs/](docs/00_文档导航.md).
 
+## Editors
+
+Syntax highlighting for `.pbk` files, layered on top of Markdown:
+
+- **VS Code** — [editors/vscode](editors/vscode)
+- **Vim / Neovim** — [editors/vim](editors/vim)
+
+Details in [editors/README.md](editors/README.md).
+
 ## Tests
 
 ```bash

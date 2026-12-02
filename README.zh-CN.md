@@ -71,6 +71,15 @@ name: {{$name}}
 
 完整规则见 [语言规范](docs/01_语言规范.md)，实现细节见 [编译器实现](docs/02_编译器实现.md)。英文版见 [docs-en/](docs-en/00_index.md)。
 
+## 编辑器
+
+`.pbk` 的语法高亮，在 Markdown 之上叠加：
+
+- **VS Code** —— [editors/vscode](editors/vscode)
+- **Vim / Neovim** —— [editors/vim](editors/vim)
+
+安装方式见 [editors/README.md](editors/README.md)。
+
 ## 测试
 
 ```bash

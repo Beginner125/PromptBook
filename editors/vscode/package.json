@@ -1,0 +1,36 @@
+{
+  "name": "promptbook",
+  "displayName": "PromptBook",
+  "description": "Syntax highlighting for PromptBook .pbk prompt sources",
+  "version": "0.1.0",
+  "publisher": "Beginner125",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "pbk",
+        "aliases": [
+          "PromptBook",
+          "pbk"
+        ],
+        "extensions": [
+          ".pbk"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "pbk",
+        "scopeName": "source.pbk",
+        "path": "./syntaxes/pbk.tmLanguage.json"
+      }
+    ]
+  }
+}
