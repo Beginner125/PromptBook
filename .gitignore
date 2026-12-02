@@ -7,3 +7,6 @@ dist/
 # 本机工作约定，不发布
 AGENTS.md
 DESIGN.md
+
+# 构建产物
+*.vsix

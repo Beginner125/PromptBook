@@ -13,6 +13,8 @@ So I borrowed the way we build software and made a DSL, so we can write prompts 
 
 **Roadmap:** keep refining the DSL and build the tooling around it — syntax highlighting, completion, LLM-assisted authoring.
 
+![PromptBook sources with syntax highlighting](assets/demo.png)
+
 ## Status
 
 A compiler that turns prompts into reusable, checkable source files, and emits the clean text the model actually reads.
